@@ -1,0 +1,446 @@
+// ========================================
+// TURBEX - 62 CARS
+// ========================================
+
+const cars = [
+  // ORIGINAL 12 CARS
+  ["Bugatti Chiron", "$3,000,000", "Hypercar", "W16", "420 km/h", "1500 HP", "2.4 seconds"],
+  ["Lamborghini Aventador", "$500,000", "Supercar", "V12", "350 km/h", "770 HP", "2.9 seconds"],
+  ["Mercedes-AMG GT", "$130,000", "Sport", "V8", "315 km/h", "585 HP", "3.2 seconds"],
+  ["BMW M4", "$80,000", "Sport", "Inline-6", "290 km/h", "503 HP", "3.5 seconds"],
+  ["Porsche 911", "$130,000", "Sport", "Flat-6", "308 km/h", "443 HP", "3.5 seconds"],
+  ["Ferrari 488", "$280,000", "Supercar", "V8", "330 km/h", "661 HP", "3.0 seconds"],
+  ["McLaren 720S", "$300,000", "Supercar", "V8", "341 km/h", "710 HP", "2.9 seconds"],
+  ["Koenigsegg Jesko", "$3,000,000", "Hypercar", "V8", "480 km/h estimated", "1600 HP", "Varies"],
+  ["Rolls-Royce Ghost", "$350,000", "Luxury", "V12", "250 km/h", "563 HP", "4.8 seconds"],
+  ["Audi R8", "$160,000", "Supercar", "V10", "330 km/h", "602 HP", "3.2 seconds"],
+  ["Nissan GT-R", "$120,000", "Sport", "V6 Twin-Turbo", "315 km/h", "565 HP", "2.9 seconds"],
+  ["Aston Martin DBS", "$330,000", "Luxury", "V12", "340 km/h", "715 HP", "3.4 seconds"],
+
+  // CARS 13-22
+  ["Bugatti Bolide", "$4,700,000", "Hypercar", "W16", "380 km/h", "1850 HP", "2.2 seconds"],
+  ["Bugatti Divo", "$5,800,000", "Hypercar", "W16", "380 km/h", "1500 HP", "2.4 seconds"],
+  ["Bugatti Centodieci", "$9,000,000", "Hypercar", "W16", "380 km/h", "1600 HP", "2.4 seconds"],
+  ["Ferrari SF90", "$600,000", "Supercar", "V8 Hybrid", "340 km/h", "986 HP", "2.5 seconds"],
+  ["Ferrari F8 Tributo", "$280,000", "Supercar", "V8", "340 km/h", "710 HP", "2.9 seconds"],
+  ["Ferrari LaFerrari", "$3,000,000", "Hypercar", "V12 Hybrid", "350 km/h", "950 HP", "2.6 seconds"],
+  ["Lamborghini Revuelto", "$600,000", "Supercar", "V12 Hybrid", "350 km/h", "1001 HP", "2.5 seconds"],
+  ["Lamborghini Sian", "$3,700,000", "Hypercar", "V12 Hybrid", "350 km/h", "819 HP", "2.8 seconds"],
+  ["McLaren P1", "$1,500,000", "Hypercar", "V8 Hybrid", "350 km/h", "903 HP", "2.8 seconds"],
+  ["McLaren Senna", "$1,000,000", "Hypercar", "V8", "335 km/h", "789 HP", "2.8 seconds"],
+
+  // CARS 23-32
+  ["Pagani Huayra", "$2,600,000", "Hypercar", "V12 Twin-Turbo", "383 km/h", "730 HP", "3.0 seconds"],
+  ["Pagani Zonda", "$2,000,000", "Supercar", "V12", "350 km/h", "760 HP", "3.4 seconds"],
+  ["Koenigsegg Regera", "$2,000,000", "Hypercar", "V8 Hybrid", "400 km/h", "1500 HP", "2.8 seconds"],
+  ["Koenigsegg Gemera", "$1,700,000", "Hypercar", "V8 Hybrid", "400 km/h", "2300 HP", "1.9 seconds"],
+  ["Porsche 918 Spyder", "$1,500,000", "Hypercar", "V8 Hybrid", "345 km/h", "887 HP", "2.6 seconds"],
+  ["Porsche Carrera GT", "$1,500,000", "Supercar", "V10", "330 km/h", "612 HP", "3.9 seconds"],
+  ["Aston Martin Valkyrie", "$3,000,000", "Hypercar", "V12 Hybrid", "350 km/h", "1160 HP", "2.5 seconds"],
+  ["Aston Martin DBS 770", "$400,000", "Luxury", "V12 Twin-Turbo", "340 km/h", "759 HP", "3.4 seconds"],
+  ["Mercedes-AMG One", "$2,700,000", "Hypercar", "V6 Hybrid", "352 km/h", "1063 HP", "2.9 seconds"],
+  ["Mercedes SLS AMG", "$250,000", "Supercar", "V8", "317 km/h", "563 HP", "3.7 seconds"],
+
+  // CARS 33-42
+  ["BMW M8 Competition", "$140,000", "Sport", "V8 Twin-Turbo", "305 km/h", "617 HP", "3.0 seconds"],
+  ["BMW M5 CS", "$150,000", "Sport", "V8 Twin-Turbo", "305 km/h", "627 HP", "3.0 seconds"],
+  ["Audi RS7", "$130,000", "Sport", "V8 Twin-Turbo", "305 km/h", "621 HP", "3.3 seconds"],
+  ["Nissan GT-R Nismo", "$220,000", "Sport", "V6 Twin-Turbo", "315 km/h", "600 HP", "2.5 seconds"],
+  ["Toyota Supra", "$60,000", "Sport", "Inline-6 Turbo", "250 km/h", "382 HP", "3.9 seconds"],
+  ["Lexus LFA", "$800,000", "Supercar", "V10", "325 km/h", "552 HP", "3.7 seconds"],
+  ["Dodge Challenger Demon", "$100,000", "Sport", "V8 Supercharged", "326 km/h", "840 HP", "2.3 seconds"],
+  ["Ford Mustang Shelby GT500", "$80,000", "Sport", "V8 Supercharged", "290 km/h", "760 HP", "3.3 seconds"],
+  ["Chevrolet Corvette ZR1", "$180,000", "Supercar", "V8 Twin-Turbo", "375 km/h", "1064 HP", "2.3 seconds"],
+  ["Ford GT", "$1,000,000", "Supercar", "V6 Twin-Turbo", "347 km/h", "660 HP", "3.0 seconds"],
+
+  // CARS 43-52
+  ["Maserati MC20", "$250,000", "Supercar", "V6 Twin-Turbo", "325 km/h", "621 HP", "2.9 seconds"],
+  ["Lotus Evija", "$2,300,000", "Hypercar", "Electric", "350 km/h", "1972 HP", "Under 3 seconds"],
+  ["Rimac Nevera", "$2,400,000", "Hypercar", "Electric", "412 km/h", "1914 HP", "1.9 seconds"],
+  ["Hennessey Venom F5", "$2,100,000", "Hypercar", "V8 Twin-Turbo", "437 km/h claimed", "1817 HP", "Under 3 seconds"],
+  ["SSC Tuatara", "$2,000,000", "Hypercar", "V8 Twin-Turbo", "455 km/h claimed", "1750 HP", "2.5 seconds"],
+  ["Zenvo TSR-S", "$1,700,000", "Hypercar", "V8", "325 km/h", "1177 HP", "2.8 seconds"],
+  ["Gordon Murray T.50", "$3,000,000", "Hypercar", "V12", "Over 350 km/h", "654 HP", "Varies"],
+  ["De Tomaso P72", "$1,000,000", "Supercar", "V8 Supercharged", "Over 300 km/h", "700 HP", "Varies"],
+  ["Lykan Hypersport", "$3,400,000", "Hypercar", "Flat-6 Twin-Turbo", "395 km/h", "780 HP", "2.8 seconds"],
+  ["Fenyr SuperSport", "$1,900,000", "Hypercar", "Flat-6 Twin-Turbo", "400 km/h", "800 HP", "2.7 seconds"],
+
+  // CARS 53-62
+  ["Jaguar F-Type", "$110,000", "Sport", "V8 Supercharged", "300 km/h", "575 HP", "3.5 seconds"],
+  ["Bentley Continental GT", "$250,000", "Luxury", "V8 Twin-Turbo", "335 km/h", "650 HP", "3.5 seconds"],
+  ["Rolls-Royce Wraith", "$350,000", "Luxury", "V12 Twin-Turbo", "250 km/h", "624 HP", "4.4 seconds"],
+  ["Cadillac CT5-V Blackwing", "$100,000", "Sport", "V8 Supercharged", "322 km/h", "668 HP", "3.4 seconds"],
+  ["Acura NSX", "$160,000", "Supercar", "V6 Hybrid", "307 km/h", "573 HP", "2.9 seconds"],
+  ["Honda NSX Type R", "$180,000", "Supercar", "V6", "Over 300 km/h", "500 HP", "Varies"],
+  ["Subaru WRX STI", "$45,000", "Sport", "Flat-4 Turbo", "255 km/h", "310 HP", "5.0 seconds"],
+  ["Mitsubishi Lancer Evolution X", "$40,000", "Sport", "Inline-4 Turbo", "250 km/h", "291 HP", "4.5 seconds"],
+  ["Alfa Romeo 4C", "$70,000", "Sport", "Inline-4 Turbo", "258 km/h", "237 HP", "4.5 seconds"],
+].map((item, index) => ({
+  id: index + 1,
+  name: item[0],
+  price: item[1],
+  category: item[2],
+  engine: item[3],
+  speed: item[4],
+  power: item[5],
+  acceleration: item[6],
+  description: `${item[0]} - explore its specifications and performance.`
+}));
+
+// ========================================
+// ELEMENTS
+// ========================================
+
+const carList = document.getElementById("carList");
+const search = document.getElementById("search");
+const sortCars = document.getElementById("sortCars");
+const favoritesList = document.getElementById("favoritesList");
+const carOne = document.getElementById("carOne");
+const carTwo = document.getElementById("carTwo");
+const compareResult = document.getElementById("compareResult");
+const modal = document.getElementById("carModal");
+
+let selectedCategory = "All";
+
+let favorites = new Set(
+  JSON.parse(localStorage.getItem("turbexFavorites") || "[]")
+);
+
+// ========================================
+// IMAGE SEARCH - EACH CAR HAS ITS OWN QUERY
+// ========================================
+
+const imageCache = {};
+
+async function findCarImage(car) {
+  if (imageCache[car.name]) return imageCache[car.name];
+
+  const query = encodeURIComponent(car.name + " car");
+  const apiURL =
+    `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*` +
+    `&generator=search&gsrsearch=${query}&gsrnamespace=6&gsrlimit=20` +
+    `&prop=imageinfo&iiprop=url&iiurlwidth=800`;
+
+  try {
+    const response = await fetch(apiURL);
+    const data = await response.json();
+    const pages = Object.values(data.query?.pages || {});
+
+    const words = car.name.toLowerCase().split(/[\s-]+/);
+
+    pages.sort((a, b) => {
+      const aTitle = a.title.toLowerCase();
+      const bTitle = b.title.toLowerCase();
+
+      const aScore = words.filter(word => aTitle.includes(word)).length;
+      const bScore = words.filter(word => bTitle.includes(word)).length;
+
+      return bScore - aScore;
+    });
+
+    const image = pages[0]?.imageinfo?.[0]?.thumburl ||
+                  pages[0]?.imageinfo?.[0]?.url;
+
+    if (image) {
+      imageCache[car.name] = image;
+      return image;
+    }
+  } catch (error) {
+    console.log("Image could not load:", car.name);
+  }
+
+  return "";
+}
+
+// ========================================
+// CAR CARD
+// ========================================
+
+function createCarCard(car, isFavoritePage = false) {
+  const card = document.createElement("article");
+  card.className = "car-card";
+
+  const img = document.createElement("img");
+img.alt = car.name;
+img.loading = "lazy";
+img.src = car.image;
+img.onerror = () => {
+  img.src = "https://placehold.co/800x450/151515/ffffff?text=" +
+            encodeURIComponent(car.name);
+};
+
+  findCarImage(car).then(image => {
+    if (image) img.src = image;
+  });
+
+  const title = document.createElement("h3");
+  title.textContent = car.name;
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = car.price;
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const favoriteButton = document.createElement("button");
+  favoriteButton.className = "favorite-btn";
+  favoriteButton.textContent = favorites.has(car.name) ? "❤️" : "🤍";
+  favoriteButton.title = "Add to favorites";
+
+  favoriteButton.addEventListener("click", () => {
+    if (favorites.has(car.name)) {
+      favorites.delete(car.name);
+    } else {
+      favorites.add(car.name);
+    }
+
+    localStorage.setItem(
+      "turbexFavorites",
+      JSON.stringify([...favorites])
+    );
+
+    favoriteButton.textContent =
+      favorites.has(car.name) ? "❤️" : "🤍";
+
+    if (isFavoritePage) renderFavorites();
+  });
+
+  const detailsButton = document.createElement("button");
+  detailsButton.className = "details-btn";
+  detailsButton.textContent = "View Details";
+
+  detailsButton.addEventListener("click", () => showDetails(car));
+
+  actions.append(favoriteButton, detailsButton);
+  card.append(img, title, price, actions);
+
+  return card;
+}
+
+// ========================================
+// SHOW CARS
+// ========================================
+
+function showCars(list) {
+  carList.innerHTML = "";
+
+  if (list.length === 0) {
+    carList.innerHTML = "<p>No cars found!</p>";
+    return;
+  }
+
+  list.forEach(car => {
+    carList.appendChild(createCarCard(car));
+  });
+}
+
+// ========================================
+// SEARCH, FILTER AND SORT
+// ========================================
+
+function filterCars() {
+  const searchValue = search.value.toLowerCase().trim();
+
+  let filtered = cars.filter(car => {
+    const matchesSearch =
+      car.name.toLowerCase().includes(searchValue);
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      car.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sortCars.value === "low") {
+    filtered.sort((a, b) =>
+      Number(a.price.replace(/[^0-9]/g, "")) -
+      Number(b.price.replace(/[^0-9]/g, ""))
+    );
+  }
+
+  if (sortCars.value === "high") {
+    filtered.sort((a, b) =>
+      Number(b.price.replace(/[^0-9]/g, "")) -
+      Number(a.price.replace(/[^0-9]/g, ""))
+    );
+  }
+
+  if (sortCars.value === "az") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  showCars(filtered);
+}
+
+search.addEventListener("input", filterCars);
+sortCars.addEventListener("change", filterCars);
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".filter-btn.active")
+      ?.classList.remove("active");
+
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+
+    filterCars();
+  });
+});
+
+// ========================================
+// DETAILS MODAL
+// ========================================
+
+function showDetails(car) {
+  document.getElementById("detailName").textContent = car.name;
+  document.getElementById("detailPrice").textContent =
+    "Price: " + car.price;
+
+  document.getElementById("detailDescription").innerHTML = `
+    <p>${car.description}</p>
+
+    <div class="specs">
+      <div><strong>ENGINE</strong><span>${car.engine}</span></div>
+      <div><strong>TOP SPEED</strong><span>${car.speed}</span></div>
+      <div><strong>HORSEPOWER</strong><span>${car.power}</span></div>
+      <div><strong>ACCELERATION</strong><span>${car.acceleration}</span></div>
+    </div>
+  `;
+
+  modal.style.display = "flex";
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeDetails() {
+  modal.style.display = "none";
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("closeModal")
+  .addEventListener("click", closeDetails);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeDetails();
+});
+
+// ========================================
+// FAVORITES
+// ========================================
+
+function renderFavorites() {
+  favoritesList.innerHTML = "";
+
+  const favoriteCars = cars.filter(car =>
+    favorites.has(car.name)
+  );
+
+  if (favoriteCars.length === 0) {
+    favoritesList.innerHTML =
+      "<p>You haven't added any favorite cars yet ❤️</p>";
+    return;
+  }
+
+  favoriteCars.forEach(car => {
+    const card = createCarCard(car, true);
+    favoritesList.appendChild(card);
+  });
+}
+
+// ========================================
+// COMPARE CARS
+// ========================================
+
+cars.forEach(car => {
+  const option1 = document.createElement("option");
+  option1.value = car.name;
+  option1.textContent = car.name;
+
+  const option2 = option1.cloneNode(true);
+
+  carOne.appendChild(option1);
+  carTwo.appendChild(option2);
+});
+
+document.getElementById("compareBtn").addEventListener("click", () => {
+  const firstCar = cars.find(car => car.name === carOne.value);
+  const secondCar = cars.find(car => car.name === carTwo.value);
+
+  if (!firstCar || !secondCar) {
+    compareResult.innerHTML = "<p>Please choose two cars!</p>";
+    return;
+  }
+
+  if (firstCar.name === secondCar.name) {
+    compareResult.innerHTML =
+      "<p>Please choose two different cars!</p>";
+    return;
+  }
+
+  const fields = [
+    ["Price", "price"],
+    ["Engine", "engine"],
+    ["Top Speed", "speed"],
+    ["Horsepower", "power"],
+    ["Acceleration", "acceleration"]
+  ];
+
+  compareResult.innerHTML = `
+    <table class="compare-table">
+      <tr>
+        <th>FEATURE</th>
+        <th>${firstCar.name}</th>
+        <th>${secondCar.name}</th>
+      </tr>
+      ${fields.map(([label, key]) => `
+        <tr>
+          <td>${label}</td>
+          <td>${firstCar[key]}</td>
+          <td>${secondCar[key]}</td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
+});
+
+// ========================================
+// DARK / LIGHT MODE
+// ========================================
+
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  document.body.classList.toggle("light-mode", theme === "light");
+
+  themeToggle.textContent =
+    theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode";
+
+  localStorage.setItem("turbexTheme", theme);
+}
+
+themeToggle.addEventListener("click", () => {
+  const isLight =
+    document.body.classList.contains("light-mode");
+
+  setTheme(isLight ? "dark" : "light");
+});
+
+setTheme(localStorage.getItem("turbexTheme") || "dark");
+
+// ========================================
+// FAVORITES NAVIGATION
+// ========================================
+
+document.querySelector('a[href="#favorites"]')
+  .addEventListener("click", renderFavorites);
+
+// ========================================
+// START WEBSITE
+// ========================================
+
+showCars(cars);
+renderFavorites();
+
+document.getElementById("imageStatus").textContent =
+  "62 cars loaded. Individual image searches are starting.";
